@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="el">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Diavgeia · Annotation{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+    <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="brand">
+            <span class="brand-mark">DIAVGEIA EVIA</span>
+            <span class="brand-sub">· Annotation</span>
+        </div>
+        <nav class="top-actions">
+            <a class="btn-link" href="/export.csv">⬇ Export CSV</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<article class="card" data-saved="{{ 'true' if row['updated_at'] else 'false' }}" id="card-{{ row['ada'] }}">
+    <header class="card-head">
+        <span class="card-ada">ADA · {{ row['ada'] }}</span>
+        <span class="card-head-actions">
+            <a class="btn-link" target="_blank" rel="noopener"
+               href="https://diavgeia.gov.gr/doc/{{ row['ada'] }}">open pdf ↗</a>
+            <span id="badge-{{ row['ada'] }}" class="card-saved-slot">
+                {% include "_saved_badge.html" with context %}
+            </span>
+        </span>
+    </header>
+
+    <h3 class="card-title" title="{{ row['subject'] or '' }}">
+        {{ row['subject'] or '(no subject)' }}
+    </h3>
+
+    <dl class="card-meta">
+        <span><dt>org</dt><dd>{{ row['organization_id'] or '—' }}</dd></span>
+        <span><dt>issued</dt><dd>{{ row['issue_date'] or '—' }}</dd></span>
+        <span><dt>type</dt><dd>{{ row['decision_type_id'] or '—' }}</dd></span>
+        <span><dt>proto</dt><dd>{{ row['protocol_number'] or '—' }}</dd></span>
+    </dl>
+
+    {% set kws = row['matched_keywords'] | split_keywords %}
+    {% if kws %}
+        <div class="card-tags">
+            {% for kw in kws %}
+                <span class="tag">{{ kw }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form class="card-form"
+          hx-post="/annotations/{{ row['ada'] }}"
+          hx-target="#badge-{{ row['ada'] }}"
+          hx-swap="innerHTML"
+          hx-on::after-request="this.closest('.card').setAttribute('data-saved','true')">
+
+        <label class="field">
+            <span>category</span>
+            <select name="category">
+                <option value="">—</option>
+                {% for c in categories %}
+                    <option value="{{ c }}" {% if row['category'] == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="field">
+            <span>relevance</span>
+            <select name="relevance">
+                <option value="">—</option>
+                {% for r in relevances %}
+                    <option value="{{ r }}" {% if row['relevance'] == r %}selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="field">
+            <span>type of act</span>
+            <select name="type_of_act">
+                <option value="">—</option>
+                {% for t in types_of_act %}
+                    <option value="{{ t }}" {% if row['type_of_act'] == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="field field-notes">
+            <span>notes</span>
+            <textarea name="notes" rows="2" placeholder="optional…">{{ row['notes'] or '' }}</textarea>
+        </label>
+
+        <button type="submit" class="btn-primary card-save">save</button>
+    </form>
+</article>

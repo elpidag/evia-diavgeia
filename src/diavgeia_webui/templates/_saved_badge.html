@@ -1,0 +1,6 @@
+{% set ann = annotation if annotation is defined else row %}
+{% if ann and ann['updated_at'] %}
+    <span class="badge-saved" title="saved at {{ ann['updated_at'] }}">✓ saved</span>
+{% else %}
+    <span class="badge-unsaved">unsaved</span>
+{% endif %}

@@ -1,0 +1,12 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.idea/
+.vscode/
+.claude/settings.local.json

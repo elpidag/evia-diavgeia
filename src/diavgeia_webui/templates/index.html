@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="filter-bar" method="get" action="/">
+    <input type="search"
+           name="q"
+           value="{{ filters.q or '' }}"
+           placeholder="Αναζήτηση στο subject…"
+           class="filter-search">
+
+    <select name="org" class="filter-select">
+        <option value="">org · any</option>
+        {% for o in orgs %}
+            <option value="{{ o }}" {% if filters.org == o %}selected{% endif %}>{{ o }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="type" class="filter-select">
+        <option value="">type · any</option>
+        {% for t in types %}
+            <option value="{{ t }}" {% if filters.type == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="relevance" class="filter-select">
+        <option value="">relevance · any</option>
+        <option value="unset"     {% if filters.relevance == 'unset' %}selected{% endif %}>(unset)</option>
+        {% for r in relevances %}
+            <option value="{{ r }}" {% if filters.relevance == r %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="category" class="filter-select">
+        <option value="">category · any</option>
+        <option value="unset"     {% if filters.category == 'unset' %}selected{% endif %}>(unset)</option>
+        {% for c in categories %}
+            <option value="{{ c }}" {% if filters.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <label class="filter-check">
+        <input type="checkbox" name="unannotated_only" value="1"
+               {% if filters.unannotated_only %}checked{% endif %}>
+        unannotated only
+    </label>
+
+    <button type="submit" class="btn-primary">Apply</button>
+    <a class="btn-link" href="/">Reset</a>
+</form>
+
+<div class="page-meta">
+    <span>{{ total }} decisions match · page {{ page }} / {{ pages }}</span>
+    <span class="pager">
+        {% if page > 1 %}
+            <a class="btn-link"
+               href="?{% if filters.q %}q={{ filters.q }}&{% endif %}{% if filters.org %}org={{ filters.org }}&{% endif %}{% if filters.type %}type={{ filters.type }}&{% endif %}{% if filters.relevance %}relevance={{ filters.relevance }}&{% endif %}{% if filters.category %}category={{ filters.category }}&{% endif %}{% if filters.unannotated_only %}unannotated_only=1&{% endif %}page={{ page - 1 }}">◀ prev</a>
+        {% endif %}
+        {% if page < pages %}
+            <a class="btn-link"
+               href="?{% if filters.q %}q={{ filters.q }}&{% endif %}{% if filters.org %}org={{ filters.org }}&{% endif %}{% if filters.type %}type={{ filters.type }}&{% endif %}{% if filters.relevance %}relevance={{ filters.relevance }}&{% endif %}{% if filters.category %}category={{ filters.category }}&{% endif %}{% if filters.unannotated_only %}unannotated_only=1&{% endif %}page={{ page + 1 }}">next ▶</a>
+        {% endif %}
+    </span>
+</div>
+
+<div class="cards">
+    {% for row in rows %}
+        {% include "_card.html" %}
+    {% else %}
+        <div class="empty-state">No decisions match the current filters.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}
